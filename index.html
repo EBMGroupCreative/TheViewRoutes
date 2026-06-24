@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The View · Fourways Mall — Look &amp; Feel Routes</title>
+<style>
+  @font-face{font-family:'Tiempos';src:url('fonts/TiemposHeadline-Light.otf') format('opentype');font-weight:300;font-style:normal;font-display:swap;}
+  @font-face{font-family:'Tiempos';src:url('fonts/TiemposHeadline-LightItalic.otf') format('opentype');font-weight:300;font-style:italic;font-display:swap;}
+  @font-face{font-family:'Neue Haas';src:url('fonts/NeueHaasGrotText-55Roman.otf') format('opentype');font-weight:400;font-style:normal;font-display:swap;}
+  @font-face{font-family:'Neue Haas';src:url('fonts/NeueHaasGrotText-65Medium.otf') format('opentype');font-weight:500;font-style:normal;font-display:swap;}
+
+  :root{
+    --bone:#EBE3D7; --ink:#1B1B17; --ink-soft:#6B6457; --gilt:#8C6A38;
+    --serif:'Tiempos',Georgia,'Times New Roman',serif;
+    --sans:'Neue Haas',system-ui,-apple-system,sans-serif;
+    --pad-x:clamp(22px,4.2vw,84px);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;}
+  body{background:var(--bone);color:var(--ink);font-family:var(--sans);line-height:1.6;overflow-x:hidden;}
+  ::selection{background:var(--ink);color:var(--bone);}
+  a{color:inherit;text-decoration:none;}
+
+  .eyebrow{font-family:var(--sans);font-weight:500;font-size:clamp(10px,.74vw,12.5px);letter-spacing:.34em;text-transform:uppercase;}
+
+  .top{display:flex;align-items:center;justify-content:space-between;gap:24px;
+    padding:clamp(22px,2.6vw,38px) var(--pad-x);border-bottom:1px solid rgba(27,27,23,.14);}
+  .top .mark{font-family:var(--serif);font-size:clamp(19px,1.5vw,24px);letter-spacing:.02em;line-height:1;}
+  .top .mark span{font-style:italic;}
+  .top .meta{color:var(--ink-soft);}
+
+  .hero{padding:clamp(58px,8vw,124px) var(--pad-x) clamp(44px,5vw,72px);
+    max-width:1640px;margin:0 auto;}
+  .hero .kic{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;color:var(--ink-soft);margin-bottom:clamp(34px,4.4vw,64px);}
+  .hero h1{font-family:var(--serif);font-weight:300;letter-spacing:-.012em;
+    font-size:clamp(46px,8.6vw,148px);line-height:.92;}
+  .hero h1 em{font-style:italic;}
+  .hero .strap{font-family:var(--serif);font-style:italic;font-weight:300;
+    color:var(--gilt);font-size:clamp(22px,2.4vw,40px);line-height:1.1;
+    margin-top:clamp(20px,2vw,30px);letter-spacing:.01em;}
+  .hero .lede{margin-top:clamp(22px,2.4vw,34px);max-width:52ch;
+    font-size:clamp(15px,1.12vw,19px);color:var(--ink-soft);line-height:1.62;}
+  .hero .lede b{color:var(--ink);font-weight:500;}
+
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;
+    background:rgba(27,27,23,.14);border-top:1px solid rgba(27,27,23,.14);}
+  .card{position:relative;display:flex;flex-direction:column;justify-content:space-between;
+    min-height:clamp(360px,42vw,560px);padding:clamp(28px,3vw,56px);
+    overflow:hidden;isolation:isolate;
+    background:var(--c-bg);color:var(--c-fg);}
+  .card .bg-word{position:absolute;z-index:-1;right:-.06em;bottom:-.22em;
+    font-family:var(--serif);font-style:italic;font-weight:300;
+    font-size:clamp(190px,30vw,440px);line-height:.7;color:var(--c-accent);
+    opacity:.2;pointer-events:none;user-select:none;letter-spacing:-.02em;
+    transition:opacity .5s ease,transform .7s cubic-bezier(.16,1,.3,1);}
+  .card:hover .bg-word{opacity:.3;transform:translateX(-2.2%);}
+  .card .row{display:flex;align-items:baseline;justify-content:space-between;gap:16px;}
+  .card .num{font-family:var(--serif);font-weight:300;font-size:clamp(34px,3.6vw,60px);line-height:1;}
+  .card .tag{color:var(--c-fg);opacity:.74;font-family:var(--serif);font-style:italic;font-size:clamp(15px,1.2vw,22px);text-align:right;}
+  .card .foot h2{font-family:var(--serif);font-weight:300;font-size:clamp(28px,2.7vw,46px);line-height:1.04;letter-spacing:-.01em;}
+  .card .desc{margin-top:14px;max-width:38ch;font-size:clamp(13px,.95vw,16px);opacity:.8;line-height:1.55;}
+  .card .open{margin-top:clamp(22px,2vw,32px);display:inline-flex;align-items:center;gap:.6em;
+    font-family:var(--sans);font-weight:500;font-size:13px;letter-spacing:.04em;}
+  .card .open .arr{transition:transform .4s cubic-bezier(.16,1,.3,1);}
+  .card:hover .open .arr{transform:translateX(6px);}
+
+  /* palettes sampled from each route's CI */
+  .r1{--c-bg:#EFE7DA;--c-fg:#2A2418;--c-accent:#B0894B;}   /* warm stone + gold */
+  .r2{--c-bg:#E4E1CC;--c-fg:#5B522F;--c-accent:#9A7B3E;}   /* champagne + brass */
+
+  .foot-strip{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px;
+    padding:clamp(28px,3vw,46px) var(--pad-x);color:var(--ink-soft);font-size:13px;}
+  .foot-strip .dot{width:5px;height:5px;border-radius:50%;background:currentColor;display:inline-block;margin:0 .9em;vertical-align:middle;opacity:.5;}
+
+  @media (max-width:760px){
+    .grid{grid-template-columns:1fr;}
+    .top .meta{display:none;}
+    .card .bg-word{font-size:clamp(150px,52vw,260px);}
+  }
+</style>
+</head>
+<body>
+
+  <header class="top">
+    <div class="mark">the <span>view</span></div>
+    <div class="eyebrow meta">Fourways Mall · Johannesburg</div>
+    <div class="eyebrow">Opening October 2026</div>
+  </header>
+
+  <main class="hero">
+    <div class="kic">
+      <div class="eyebrow">Look &amp; Feel · Visual Routes</div>
+      <div class="eyebrow">Two Directions · One Brand</div>
+    </div>
+    <h1>Two ways to<br>see <em>the view.</em></h1>
+    <p class="strap"><em>An Elevated Perspective.</em></p>
+    <p class="lede">A new fine-dining and gathering precinct raised above the everyday. Below are <b>two look &amp; feel routes</b> — two distinct visual directions for the same brand. Open either to explore its logo, colour, type, imagery and voice.</p>
+  </main>
+
+  <section class="grid" aria-label="Look and feel routes">
+
+    <a class="card r1" href="route-1.html">
+      <div class="bg-word">view</div>
+      <div class="row">
+        <span class="num">01</span>
+        <span class="tag">Warm stone &amp; gold</span>
+      </div>
+      <div class="foot">
+        <h2>Stone &amp; Golden Light</h2>
+        <p class="desc">A precinct raised above the everyday in warm stone, timber and golden light. Composed and architectural — the classic CI guide.</p>
+        <span class="open"><span class="eyebrow" style="letter-spacing:.18em">View guide</span><span class="arr">→</span></span>
+      </div>
+    </a>
+
+    <a class="card r2" href="route-2.html">
+      <div class="bg-word">view</div>
+      <div class="row">
+        <span class="num">02</span>
+        <span class="tag">Champagne &amp; brass</span>
+      </div>
+      <div class="foot">
+        <h2>Art-Deco Luxe</h2>
+        <p class="desc">Champagne and brass — gilded hairlines, deco symmetry and a high-contrast didone. An evening sense of occasion.</p>
+        <span class="open"><span class="eyebrow" style="letter-spacing:.18em">View guide</span><span class="arr">→</span></span>
+      </div>
+    </a>
+
+  </section>
+
+  <footer class="foot-strip">
+    <div class="eyebrow">The View<span class="dot"></span>Fourways Mall</div>
+    <div>An Elevated Perspective — look &amp; feel routes</div>
+  </footer>
+
+</body>
+</html>
